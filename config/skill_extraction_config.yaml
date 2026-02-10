@@ -1,0 +1,287 @@
+# Skill Extraction Configuration File
+# Resume-Job Description Matching System
+
+# Pipeline Configuration
+pipeline:
+  # Component enablement
+  enable_normalization: true
+  enable_context_analysis: true
+  enable_co_occurrence_analysis: true
+  enable_confidence_scoring: true
+  
+  # Output settings
+  include_intermediate_results: true
+  include_statistics: true
+  include_traceability: true
+  
+  # Performance settings
+  enable_caching: true
+  batch_size: 50
+  max_workers: 4
+  
+  # Validation settings
+  validate_taxonomy: true
+  validate_skills: true
+
+# Skill Extraction Configuration
+extraction:
+  # Extraction methods
+  use_rule_based: true
+  use_ml_approach: true
+  
+  # Confidence and filtering
+  min_confidence_threshold: 0.5
+  max_skills_per_document: 100
+  
+  # Context analysis
+  enable_context_analysis: true
+  spacy_model: 'en_core_web_sm'
+  
+  # ML settings
+  ml_similarity_threshold: 0.7
+  chunk_size: 200
+
+# Skill Normalization Configuration
+normalization:
+  # Normalization options
+  enable_case_normalization: true
+  enable_whitespace_normalization: true
+  enable_abbreviation_expansion: true
+  enable_variation_normalization: true
+  enable_pattern_normalization: true
+  preserve_multi_word_skills: true
+
+# Context Analysis Configuration
+context:
+  # Analysis options
+  enable_section_analysis: true
+  enable_context_classification: true
+  enable_importance_detection: true
+  enable_surrounding_analysis: true
+  
+  # Context settings
+  context_window_size: 100
+  min_relevance_threshold: 0.3
+  
+  # NLP settings
+  spacy_model: 'en_core_web_sm'
+
+# Co-occurrence Analysis Configuration
+co_occurrence:
+  # Analysis options
+  enable_sentence_analysis: true
+  enable_section_analysis: true
+  enable_network_analysis: true
+  enable_clustering: true
+  
+  # Detection settings
+  context_window_sizes: [50, 100, 200]
+  min_co_occurrence_threshold: 2
+  relationship_strength_threshold: 0.1
+  max_co_occurrences_per_skill: 50
+  
+  # Network analysis
+  community_detection_algorithm: 'louvain'
+  min_cluster_size: 2
+
+# Confidence Scoring Configuration
+confidence:
+  # Scoring options
+  enable_context_scoring: true
+  enable_taxonomy_validation: true
+  enable_linguistic_analysis: true
+  enable_position_scoring: true
+  enable_frequency_scoring: true
+  enable_custom_validation: true
+  
+  # Scoring weights
+  extraction_method_weight: 0.2
+  context_relevance_weight: 0.2
+  taxonomy_match_weight: 0.15
+  frequency_weight: 0.15
+  position_weight: 0.1
+  linguistic_weight: 0.1
+  pattern_weight: 0.05
+  validation_weight: 0.05
+  
+  # Confidence thresholds
+  high_confidence_threshold: 0.8
+  medium_confidence_threshold: 0.6
+  low_confidence_threshold: 0.4
+  
+  # Validation rules
+  custom_validation_rules: {}
+
+# Performance Settings
+performance:
+  # Caching
+  enable_caching: true
+  cache_ttl: 3600
+  cache_size: 1000
+  
+  # Memory management
+  max_memory_mb: 2048
+  enable_memory_monitoring: true
+  
+  # Processing
+  timeout_seconds: 300
+  retry_attempts: 3
+  parallel_processing: true
+
+# Logging Configuration
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: INFO
+  
+  # Log outputs
+  file: 'logs/skill_extraction.log'
+  console: true
+  
+  # Log format
+  format: '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+  
+  # Log rotation
+  rotation:
+    enabled: true
+    max_size_mb: 10
+    backup_count: 5
+  
+  # Component-specific logging
+  components:
+    taxonomy: INFO
+    extractor: INFO
+    normalizer: INFO
+    context_analyzer: INFO
+    co_occurrence_analyzer: INFO
+    confidence_scorer: INFO
+    pipeline: INFO
+
+# Quality Control
+quality_control:
+  # Skill quality thresholds
+  min_skill_length: 2
+  max_skill_length: 50
+  min_confidence_threshold: 0.3
+  
+  # Content validation
+  validate_encoding: true
+  validate_language: true
+  target_language: 'en'
+  
+  # Error handling
+  continue_on_error: true
+  max_error_rate: 0.1
+  
+  # Frequency validation
+  max_frequency_ratio: 0.1
+  min_frequency_for_validation: 1
+
+# Output Configuration
+output:
+  # Output format
+  include_intermediate_results: true
+  include_statistics: true
+  include_metadata: true
+  include_traceability: true
+  
+  # Result format
+  result_format: 'json'  # 'json', 'dict', 'dataclass'
+  
+  # Export options
+  export_format: 'json'  # 'json', 'csv', 'excel'
+  include_confidence_details: true
+  include_context_analysis: true
+  include_co_occurrence_data: false
+  
+  # Compression
+  compress_large_results: true
+  compression_threshold_kb: 100
+
+# Integration Settings
+integration:
+  # Preprocessing integration
+  preprocessing:
+    auto_process: true
+    batch_processing: true
+    preserve_preprocessing_metadata: true
+  
+  # Embedding integration
+  embedding:
+    optimize_for_embeddings: true
+    max_sequence_length: 512
+    preserve_context: true
+    include_skill_relationships: true
+  
+  # Scoring integration
+  scoring:
+    include_confidence_scores: true
+    include_validation_results: true
+    include_context_relevance: true
+
+# Advanced Features
+advanced:
+  # Custom taxonomy
+  custom_taxonomy:
+    enabled: false
+    taxonomy_file: 'config/custom_skill_taxonomy.yaml'
+    auto_update: false
+  
+  # Experimental features
+  experimental:
+    enable_ml_based_extraction: true
+    enable_neural_confidence_scoring: false
+    enable_advanced_clustering: false
+    enable_cross_document_analysis: false
+  
+  # Domain adaptation
+  domain_adaptation:
+    enabled: false
+    domain_specific_taxonomies: {}
+    domain_specific_rules: {}
+
+# Monitoring and Analytics
+monitoring:
+  # Performance monitoring
+  enable_performance_monitoring: true
+  track_processing_times: true
+  track_memory_usage: true
+  track_error_rates: true
+  
+  # Analytics
+  enable_analytics: true
+  track_skill_frequencies: true
+  track_confidence_distributions: true
+  track_extraction_patterns: true
+  
+  # Reporting
+  generate_reports: true
+  report_frequency: 'daily'
+  report_format: 'json'
+
+# Security and Privacy
+security:
+  # Data protection
+  enable_data_anonymization: false
+  anonymize_personal_data: false
+  
+  # Access control
+  enable_access_control: false
+  allowed_users: []
+  
+  # Audit trail
+  enable_audit_trail: false
+  log_all_operations: false
+
+# Testing and Validation
+testing:
+  # Test data
+  test_data_path: 'tests/test_data/'
+  enable_test_mode: false
+  
+  # Validation
+  validate_against_ground_truth: false
+  ground_truth_path: 'tests/ground_truth/'
+  
+  # Benchmarks
+  run_benchmarks: false
+  benchmark_threshold: 0.8
