@@ -1,0 +1,308 @@
+# Data Ingestion Configuration File
+# Resume-Job Description Matching System
+
+# General Settings
+general:
+  # Maximum number of parallel processing workers
+  max_workers: 4
+  
+  # Enable parallel processing for batch operations
+  enable_parallel: true
+  
+  # Chunk size for batch processing
+  chunk_size: 10
+  
+  # Maximum batch size (number of files)
+  max_batch_size: 100
+  
+  # Default encoding for text files
+  default_encoding: utf-8
+  
+  # Enable progress callbacks
+  enable_progress_tracking: true
+
+# File Validation Settings
+validation:
+  # Maximum file sizes (in bytes)
+  max_file_sizes:
+    resume: 10485760      # 10MB
+    job_description: 5242880  # 5MB
+    batch: 52428800      # 50MB
+  
+  # Maximum pages for PDF files
+  max_pages: 20
+  
+  # Blocked file extensions
+  blocked_extensions:
+    - .exe
+    - .bat
+    - .cmd
+    - .com
+    - .pif
+    - .scr
+    - .vbs
+    - .js
+    - .jar
+    - .app
+    - .deb
+    - .pkg
+    - .dmg
+    - .rpm
+    - .msi
+  
+  # Enable security scanning
+  enable_security_scan: true
+  
+  # File type validation
+  strict_type_validation: true
+
+# Parsing Settings
+parsing:
+  # Resume parsing
+  resume:
+    # Preserve document layout
+    preserve_layout: true
+    
+    # Extract sections automatically
+    extract_sections: true
+    
+    # Clean and normalize text
+    clean_text: true
+    
+    # Section patterns (can be customized)
+    section_patterns:
+      contact:
+        - "(?i)(contact|personal information|profile|about me)"
+        - "(?i)(email|phone|address|linkedin|github)"
+      summary:
+        - "(?i)(summary|objective|profile|about|professional summary)"
+      experience:
+        - "(?i)(experience|work experience|employment|professional experience|career)"
+        - "(?i)(work history|job history)"
+      education:
+        - "(?i)(education|academic|qualification|degree)"
+        - "(?i)(university|college|school)"
+      skills:
+        - "(?i)(skills|technical skills|competencies|expertise)"
+        - "(?i)(technologies|tools|programming languages)"
+      projects:
+        - "(?i)(projects|portfolio|work samples)"
+      certifications:
+        - "(?i)(certifications|certificates|credentials)"
+      languages:
+        - "(?i)(languages|language proficiency)"
+  
+  # Job Description parsing
+  job_description:
+    # Preserve document layout
+    preserve_layout: true
+    
+    # Extract sections automatically
+    extract_sections: true
+    
+    # Clean and normalize text
+    clean_text: true
+    
+    # Section patterns
+    section_patterns:
+      job_title:
+        - "(?i)(job title|position|role)"
+        - "(?i)(title:|position:|role:)"
+      company_info:
+        - "(?i)(company|organization|about us)"
+        - "(?i)(company:|organization:)"
+      job_summary:
+        - "(?i)(summary|overview|introduction)"
+        - "(?i)(about the role|position summary)"
+      responsibilities:
+        - "(?i)(responsibilities|duties|what you'll do)"
+        - "(?i)(key responsibilities|day-to-day)"
+      requirements:
+        - "(?i)(requirements|qualifications|what we're looking for)"
+        - "(?i)(must have|required skills)"
+      skills:
+        - "(?i)(skills|technical skills|technologies)"
+        - "(?i)(required skills|skill requirements)"
+      experience:
+        - "(?i)(experience|work experience|professional experience)"
+        - "(?i)(years of experience|experience level)"
+      education:
+        - "(?i)(education|educational requirements|degree)"
+        - "(?i)(qualification|academic requirements)"
+      benefits:
+        - "(?i)(benefits|perks|what we offer)"
+        - "(?i)(compensation|salary|pay)"
+      location:
+        - "(?i)(location|work location|where)"
+        - "(?i)(remote|onsite|hybrid)"
+
+# Metadata Settings
+metadata:
+  # Storage type: file or database
+  storage_type: file
+  
+  # Directory for file-based metadata storage
+  metadata_dir: "data/metadata"
+  
+  # Database configuration (if storage_type is database)
+  database:
+    # Database type: sqlite or postgresql
+    db_type: sqlite
+    
+    # SQLite configuration
+    database_file: "data/metadata.db"
+    
+    # PostgreSQL configuration (if using postgresql)
+    host: localhost
+    port: 5432
+    database: resume_matching
+    user: postgres
+    password: password
+    
+    # Table names
+    tables:
+      document_metadata: document_metadata
+      processing_metadata: processing_metadata
+  
+  # Enable duplicate detection
+  enable_duplicate_detection: true
+  
+  # Metadata retention period (days)
+  retention_period: 365
+
+# Security Settings
+security:
+  # Enable security scanning
+  enable_security_scan: true
+  
+  # Enable deep content scanning
+  enable_deep_scan: true
+  
+  # Maximum file size for security scanning (bytes)
+  max_file_size: 52428800  # 50MB
+  
+  # Risk threshold (0.0 to 10.0)
+  risk_threshold: 7.0
+  
+  # Enable content sanitization
+  enable_content_sanitization: true
+  
+  # Security scan exclusions (file patterns)
+  exclude_patterns:
+    - "*.log"
+    - "*.tmp"
+    - "*.bak"
+  
+  # Custom threat patterns (optional)
+  custom_threats:
+    # Example:
+    # - pattern: "suspicious_pattern"
+    #   severity: "medium"
+    #   description: "Custom suspicious pattern"
+
+# Database Settings (for job descriptions)
+database:
+  # Default database configuration for JD parsing
+  default_config:
+    db_type: sqlite
+    database_file: "data/job_descriptions.db"
+    table: job_descriptions
+    id_column: id
+  
+  # PostgreSQL configuration template
+  postgresql_template:
+    host: localhost
+    port: 5432
+    database: job_descriptions
+    user: postgres
+    password: password
+    table: job_descriptions
+    id_column: id
+
+# Logging Settings
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: INFO
+  
+  # Log file path
+  file: "logs/data_ingestion.log"
+  
+  # Enable console logging
+  console: true
+  
+  # Log format
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+  # Enable log rotation
+  rotation:
+    enabled: true
+    max_size: 10485760  # 10MB
+    backup_count: 5
+  
+  # Log specific components
+  components:
+    validators: INFO
+    parsers: INFO
+    metadata: INFO
+    batch_processor: INFO
+    security: WARNING
+
+# Performance Settings
+performance:
+  # Enable caching
+  enable_caching: true
+  
+  # Cache directory
+  cache_dir: "data/cache"
+  
+  # Cache TTL (seconds)
+  cache_ttl: 3600
+  
+  # Memory limit for processing (MB)
+  memory_limit: 1024
+  
+  # Enable memory monitoring
+  enable_memory_monitoring: true
+  
+  # Processing timeout (seconds)
+  processing_timeout: 300
+
+# Error Handling
+error_handling:
+  # Maximum retry attempts
+  max_retries: 3
+  
+  # Retry delay (seconds)
+  retry_delay: 1
+  
+  # Continue on error (for batch processing)
+  continue_on_error: true
+  
+  # Error reporting
+  enable_error_reporting: true
+  
+  # Error log file
+  error_log_file: "logs/data_ingestion_errors.log"
+
+# API Settings (if using via API)
+api:
+  # Enable API endpoints
+  enabled: false
+  
+  # API host and port
+  host: localhost
+  port: 8000
+  
+  # Enable CORS
+  enable_cors: true
+  
+  # Rate limiting
+  rate_limit:
+    enabled: true
+    requests_per_minute: 60
+  
+  # API key validation
+  api_key_validation: false
+  
+  # Request size limit (MB)
+  max_request_size: 100

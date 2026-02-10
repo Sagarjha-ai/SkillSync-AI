@@ -1,0 +1,205 @@
+# Text Preprocessing Configuration File
+# Resume-Job Description Matching System
+
+# Pipeline Configuration
+pipeline:
+  # Component enablement
+  enable_cleaning: true
+  enable_stopword_removal: true
+  enable_lemmatization: true
+  enable_segmentation: true
+  enable_normalization: true
+  enable_pii_detection: true
+  
+  # Pipeline options
+  preserve_intermediate_results: true
+  enable_traceability: true
+  batch_size: 100
+  max_workers: 4
+
+# Text Cleaning Configuration
+cleaning:
+  # Text normalization
+  preserve_case: false
+  remove_boilerplate: true
+  preserve_structure: true
+  normalize_encoding: true
+  min_text_length: 10
+
+# Stopword Handling Configuration
+stopwords:
+  # Stopword removal settings
+  preserve_case: false
+  use_domain_terms: true
+  
+  # Custom terms
+  custom_stopwords: []
+  custom_domain_terms: []
+
+# Lemmatization Configuration
+lemmatizer:
+  # NLP model settings
+  use_spacy: true
+  spacy_model: 'en_core_web_sm'
+  preserve_technical_terms: true
+  batch_size: 1000
+  
+  # Custom lemmatization rules
+  custom_rules:
+    # Example: "developing": "develop"
+    # Add custom rules here
+
+# Segmentation Configuration
+segmentation:
+  # Segmentation model settings
+  use_spacy: true
+  spacy_model: 'en_core_web_sm'
+  preserve_structure: true
+  
+  # Sentence boundaries
+  min_sentence_length: 5
+  max_sentence_length: 500
+
+# Normalization Configuration
+normalizer:
+  # Normalization options
+  normalize_numbers: true
+  normalize_dates: true
+  expand_abbreviations: true
+  normalize_experience: true
+  preserve_technical_acronyms: false
+  
+  # Custom normalization rules
+  custom_rules:
+    abbreviations: {}
+    technical_acronyms: {}
+
+# PII Detection Configuration
+pii:
+  # Detection options
+  detect_emails: true
+  detect_phones: true
+  detect_ssn: true
+  detect_credit_cards: true
+  detect_addresses: true
+  detect_urls: true
+  detect_names: false
+  detect_social_media: true
+  
+  # Masking strategy: 'partial', 'full', 'hash'
+  masking_strategy: 'partial'
+  preserve_professional: true
+  
+  # Custom PII patterns
+  custom_patterns: {}
+
+# Performance Settings
+performance:
+  # Caching
+  enable_caching: true
+  cache_ttl: 3600
+  
+  # Memory management
+  max_memory_mb: 2048
+  enable_memory_monitoring: true
+  
+  # Processing
+  timeout_seconds: 300
+  retry_attempts: 3
+
+# Logging Configuration
+logging:
+  # Log level: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  level: INFO
+  
+  # Log outputs
+  file: 'logs/preprocessing.log'
+  console: true
+  
+  # Log format
+  format: '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+  
+  # Log rotation
+  rotation:
+    enabled: true
+    max_size_mb: 10
+    backup_count: 5
+  
+  # Component-specific logging
+  components:
+    text_cleaner: INFO
+    stopwords: INFO
+    lemmatizer: INFO
+    segmentation: INFO
+    normalizer: INFO
+    pii_detector: WARNING
+    pipeline: INFO
+
+# Quality Control
+quality_control:
+  # Text quality thresholds
+  min_text_length: 50
+  max_text_length: 50000
+  min_words_per_sentence: 2
+  max_words_per_sentence: 100
+  
+  # Content validation
+  validate_encoding: true
+  validate_language: true
+  target_language: 'en'
+  
+  # Error handling
+  continue_on_error: true
+  max_error_rate: 0.1
+
+# Output Configuration
+output:
+  # Output format
+  include_intermediate_results: true
+  include_statistics: true
+  include_metadata: true
+  
+  # Result format
+  result_format: 'json'  # 'json', 'dict', 'dataclass'
+  
+  # Compression
+  compress_large_results: true
+  compression_threshold_kb: 100
+
+# Integration Settings
+integration:
+  # Data ingestion integration
+  data_ingestion:
+    auto_process: true
+    batch_processing: true
+    
+  # Skill extraction integration
+  skill_extraction:
+    preserve_skills: true
+    skill_confidence_threshold: 0.7
+    
+  # Embedding integration
+  embedding:
+    optimize_for_embeddings: true
+    max_sequence_length: 512
+    preserve_context: true
+
+# Advanced Features
+advanced:
+  # Multilingual support
+  multilingual:
+    enabled: false
+    supported_languages: ['en', 'es', 'fr', 'de']
+    
+  # Custom processing pipelines
+  custom_pipelines:
+    resume:
+      steps: ['cleaning', 'pii_detection', 'normalization', 'segmentation', 'stopword_removal', 'lemmatization']
+    job_description:
+      steps: ['cleaning', 'pii_detection', 'normalization', 'segmentation', 'stopword_removal', 'lemmatization']
+  
+  # Experimental features
+  experimental:
+    enable_ml_based_cleaning: false
+    enable_neural_segmentation: false
+    enable_contextual_lemmatization: false
